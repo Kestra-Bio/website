@@ -1,0 +1,83 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #526578;
+  background: #f7fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: minmax(4rem, 1fr) auto minmax(4rem, 1fr);
+  text-align: center;
+  background: radial-gradient(ellipse at center, white, #f7fafc 80%);
+}
+main { grid-row: 2; padding: 0 1.4rem; }
+.logo { position: relative; width: 9rem; margin: 0 auto 2.25rem; }
+.logo img { display: block; width: 100%; height: auto; }
+.logo-pieces { display: none; }
+h1 {
+  margin: 0 auto;
+  max-width: 22ch;
+  color: #062449;
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -.028em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+p { margin: 0; }
+.subtitle { margin-top: 1.35rem; font-size: clamp(1rem, 2vw, 1.24rem); line-height: 1.55; text-wrap: balance; }
+.details { margin-top: 2.7rem; }
+.status { display: flex; align-items: center; justify-content: center; gap: .65rem; font-size: .92rem; font-weight: 600; color: #062449; }
+.status::before { content: ""; width: .48rem; height: .48rem; background: #00acaa; border-radius: 50%; }
+a { display: inline-block; padding: .75rem .3rem; color: inherit; font-size: .88rem; text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: .23em; }
+a:focus-visible { outline: 2px solid #062449; border-radius: .2rem; }
+footer { grid-row: 3; align-self: end; padding: 1.5rem; font-size: .77rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .logo img { animation: show-original 2.5s steps(1, end) both; }
+  .logo-pieces {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 39% 22% 39%;
+    grid-template-rows: 23% 24% 31% 22%;
+    animation: retire-pieces 2.5s steps(1, end) both;
+  }
+  .logo-pieces i { position: relative; overflow: hidden; }
+  .logo-pieces i::before {
+    content: "";
+    position: absolute;
+    width: 9rem;
+    height: 6rem;
+    left: var(--left, 0);
+    top: var(--top, 0);
+    background: url("logo.png") center / contain no-repeat;
+    animation: appear .25s ease-in-out calc(var(--step) * .25s) both;
+  }
+  .logo-pieces i:nth-child(3n + 2) { --left: -3.51rem; }
+  .logo-pieces i:nth-child(3n) { --left: -5.49rem; }
+  .logo-pieces i:nth-child(n + 4) { --top: -1.38rem; }
+  .logo-pieces i:nth-child(n + 7) { --top: -2.82rem; }
+  .logo-pieces i:last-child { grid-column: 1 / -1; --top: -4.68rem; }
+  h1, .subtitle, .status, .details a, footer {
+    animation: unfold .6s ease-out var(--delay) both;
+  }
+  h1 { --delay: 2.5s; }
+  .subtitle { --delay: 2.76s; }
+  .status { --delay: 3s; }
+  .details a { --delay: 3.16s; }
+  footer { --delay: 3.3s; }
+  .status::before { animation: pulse 3s 3.9s ease-out infinite; }
+}
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes show-original { from { opacity: 0; } to { opacity: 1; } }
+@keyframes retire-pieces { from { visibility: visible; } to { visibility: hidden; } }
+@keyframes unfold {
+  from { opacity: 0; transform: translateY(-.45rem); clip-path: inset(0 0 100%); }
+  to { opacity: 1; transform: none; clip-path: inset(-.3rem); }
+}
+@keyframes pulse { from { box-shadow: 0 0 0 0 rgb(0 172 170 / .22); } 65%, to { box-shadow: 0 0 0 .36rem transparent; } }
